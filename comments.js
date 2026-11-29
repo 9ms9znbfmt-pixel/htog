@@ -12,9 +12,9 @@
   const intro = el("div", "conversation-intro");
   const eyebrow = el("p", "conversation-eyebrow", "A conversation, after looking");
   eyebrow.lang = "en";
-  const title = el("h2", "", "어떤 장면이 오래 남았나요?");
+  const title = el("h2", "", "바라본 뒤에 남은 것");
   title.id = "conversation-title";
-  intro.append(eyebrow, title, el("p", "conversation-lead", "사진을 보며 떠오른 생각이나 궁금한 이야기를 남겨주세요."));
+  intro.append(eyebrow, title, el("p", "conversation-lead", "사진을 보고 난 뒤, 어떤 생각이 남았나요?\n짧은 말이어도 좋아요."));
   const layout = el("div", "conversation-layout");
   const form = el("form", "conversation-form");
   const fields = el("fieldset", "conversation-fields");
@@ -26,7 +26,7 @@
   const bodyLabel = el("label", "", "남기고 싶은 이야기");
   bodyLabel.htmlFor = "conversation-body";
   const body = el("textarea");
-  Object.assign(body, { id: "conversation-body", name: "body", required: true, minLength: 2, maxLength: 1000, rows: 5, placeholder: "마음에 남은 장면, 떠오른 기억, 궁금한 것들." });
+  Object.assign(body, { id: "conversation-body", name: "body", required: true, minLength: 2, maxLength: 1000, rows: 5, placeholder: "마음에 남은 장면이나 떠오른 생각을 적어주세요." });
   const counter = el("span", "conversation-counter", "0 / 1,000");
   counter.setAttribute("aria-hidden", "true");
   body.addEventListener("input", () => { counter.textContent = `${body.value.length.toLocaleString()} / 1,000`; });
