@@ -1,7 +1,7 @@
 window.HTOG_EASTER = Object.freeze({
   footer: {
-    src: "media/EASTER/EGG3.JPG",
-    title: "A Moment That Stayed",
+    src: "media/EASTER/EGG1.JPG",
+    title: "A Light Left On",
     ko: "여기까지 바라봐줘서 고마워요.",
     en: "Thank you for looking a little further."
   },
@@ -12,8 +12,8 @@ window.HTOG_EASTER = Object.freeze({
     en: "Even after what seems like the end,\na moment remains."
   },
   shutter: {
-    src: "media/EASTER/EGG1.JPG",
-    title: "A Light Left On",
+    src: "media/EASTER/EGG3.JPG",
+    title: "A Moment That Stayed",
     ko: "아주 짧은 순간이\n오래 남기도 하니까요.",
     en: "Sometimes the briefest moment\nstays the longest."
   }
