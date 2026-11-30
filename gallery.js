@@ -4,7 +4,7 @@ const collections = [
   {
     id: "classic-cars",
     title: "Classic Car Show",
-    description: "오래된 차의 선과 색, 그 표면에 머무는 빛을 바라봅니다.\n시간이 지나도 눈길을 붙잡는 장면들을 모았습니다.",
+    description: window.HtoGI18n.t("오래된 차의 선과 색, 그 표면에 머무는 빛을 바라봅니다.\n시간이 지나도 눈길을 붙잡는 장면들을 모았습니다."),
     page: "classic-cars.html",
     photos: [
       { src: "media/CCS/CCS-1.JPG", title: "Classic Car Show / 01", alt: "" },
@@ -27,7 +27,7 @@ const collections = [
   {
     id: "japan",
     title: "Japan, In Passing",
-    description: "낯선 거리를 걸으며 빛과 사람 사이에 잠시 머물렀습니다.\n스쳐 간 장면들 가운데 오래 남은 순간들을 모았습니다.",
+    description: window.HtoGI18n.t("낯선 거리를 걸으며 빛과 사람 사이에 잠시 머물렀습니다.\n스쳐 간 장면들 가운데 오래 남은 순간들을 모았습니다."),
     page: "japan.html",
     photos: [
       { src: "media/ZIP/ZIP-1.JPG", title: "Japan / 01", alt: "" },
@@ -154,7 +154,7 @@ if (container) collections.forEach((collection, collectionIndex) => {
   const fullSeries = document.createElement("a");
   fullSeries.className = "text-link full-series-link";
   fullSeries.href = collection.page;
-  fullSeries.textContent = "전체 작업 보기 ↗";
+  fullSeries.textContent = window.HtoGI18n.t("전체 작업 보기 ↗");
   fullSeries.lang = "ko";
   controls.append(status, fullSeries, buttons);
   section.append(head, track, controls);

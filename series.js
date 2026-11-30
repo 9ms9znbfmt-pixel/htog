@@ -29,7 +29,7 @@
   const home = document.createElement("a");
   home.className = "text-link";
   home.href = `index.html#${collection.id}`;
-  home.textContent = "← 홈으로";
+  home.textContent = window.HtoGI18n.t("← 홈으로");
   home.lang = "ko";
   const other = collections.find((item) => item.id !== collection.id);
   navigation.append(home);

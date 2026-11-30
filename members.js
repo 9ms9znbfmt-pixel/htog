@@ -17,26 +17,26 @@
   function errorText(error) {
     const code = `${error?.code || ""} ${error?.message || ""}`;
     const messages = [
-      [/HTOG_LOGIN/, "로그인이 필요해요. 다시 로그인해주세요."],
-      [/HTOG_PROFILE/, "내 계정에서 별명을 먼저 저장해주세요."],
-      [/HTOG_WAIT/, "질문은 1분 간격으로 남길 수 있어요."],
-      [/HTOG_INVALID/, "입력한 글의 길이와 내용을 확인해주세요."],
-      [/HTOG_NOT_FOUND/, "질문을 찾을 수 없거나 접근 권한이 없어요."],
-      [/HTOG_FORBIDDEN/, "관리자만 사용할 수 있어요."],
-      [/HTOG_ADMIN_ACCOUNT/, "관리자 계정은 이 화면에서 탈퇴할 수 없어요."],
-      [/email_not_confirmed|Email not confirmed/i, "이메일 인증을 먼저 완료해주세요."],
-      [/invalid_credentials|Invalid login credentials/i, "이메일 또는 비밀번호를 확인해주세요."],
-      [/email_address_not_authorized|Email address not authorized/i, "인증 메일 발송이 아직 준비되지 않았어요. 잠시 후 다시 이용해주세요."],
-      [/over_email_send_rate_limit|email rate limit/i, "메일 발송 한도에 도달했어요. 잠시 후 다시 시도해주세요."],
-      [/over_request_rate_limit|429|too many requests/i, "요청이 많아요. 잠시 후 다시 시도해주세요."],
-      [/user_already_exists|already registered/i, "이미 가입한 이메일이면 로그인하거나 비밀번호를 재설정해주세요."],
-      [/same_password/i, "기존과 다른 비밀번호를 입력해주세요."],
-      [/weak_password|Password should/i, "더 긴 비밀번호를 사용해주세요. 10자 이상을 권장해요."],
-      [/signup_disabled/i, "지금은 신규 가입을 준비하고 있어요."],
-      [/PGRST205|42P01|does not exist|schema cache/i, "서비스 연결을 준비하고 있어요. 잠시 후 다시 이용해주세요."],
-      [/Failed to fetch|NetworkError|network|timeout|fetch/i, "연결이 원활하지 않아요. 입력한 내용을 확인하고 다시 시도해주세요."]
+      [/HTOG_LOGIN/, window.HtoGI18n.t("로그인이 필요해요. 다시 로그인해주세요.")],
+      [/HTOG_PROFILE/, window.HtoGI18n.t("내 계정에서 별명을 먼저 저장해주세요.")],
+      [/HTOG_WAIT/, window.HtoGI18n.t("질문은 1분 간격으로 남길 수 있어요.")],
+      [/HTOG_INVALID/, window.HtoGI18n.t("입력한 글의 길이와 내용을 확인해주세요.")],
+      [/HTOG_NOT_FOUND/, window.HtoGI18n.t("질문을 찾을 수 없거나 접근 권한이 없어요.")],
+      [/HTOG_FORBIDDEN/, window.HtoGI18n.t("관리자만 사용할 수 있어요.")],
+      [/HTOG_ADMIN_ACCOUNT/, window.HtoGI18n.t("관리자 계정은 이 화면에서 탈퇴할 수 없어요.")],
+      [/email_not_confirmed|Email not confirmed/i, window.HtoGI18n.t("이메일 인증을 먼저 완료해주세요.")],
+      [/invalid_credentials|Invalid login credentials/i, window.HtoGI18n.t("이메일 또는 비밀번호를 확인해주세요.")],
+      [/email_address_not_authorized|Email address not authorized/i, window.HtoGI18n.t("인증 메일 발송이 아직 준비되지 않았어요. 잠시 후 다시 이용해주세요.")],
+      [/over_email_send_rate_limit|email rate limit/i, window.HtoGI18n.t("메일 발송 한도에 도달했어요. 잠시 후 다시 시도해주세요.")],
+      [/over_request_rate_limit|429|too many requests/i, window.HtoGI18n.t("요청이 많아요. 잠시 후 다시 시도해주세요.")],
+      [/user_already_exists|already registered/i, window.HtoGI18n.t("이미 가입한 이메일이면 로그인하거나 비밀번호를 재설정해주세요.")],
+      [/same_password/i, window.HtoGI18n.t("기존과 다른 비밀번호를 입력해주세요.")],
+      [/weak_password|Password should/i, window.HtoGI18n.t("더 긴 비밀번호를 사용해주세요. 10자 이상을 권장해요.")],
+      [/signup_disabled/i, window.HtoGI18n.t("지금은 신규 가입을 준비하고 있어요.")],
+      [/PGRST205|42P01|does not exist|schema cache/i, window.HtoGI18n.t("서비스 연결을 준비하고 있어요. 잠시 후 다시 이용해주세요.")],
+      [/Failed to fetch|NetworkError|network|timeout|fetch/i, window.HtoGI18n.t("연결이 원활하지 않아요. 입력한 내용을 확인하고 다시 시도해주세요.")]
     ];
-    return messages.find(([pattern]) => pattern.test(code))?.[1] || "처리하지 못했어요. 잠시 후 다시 시도해주세요.";
+    return messages.find(([pattern]) => pattern.test(code))?.[1] || window.HtoGI18n.t("처리하지 못했어요. 잠시 후 다시 시도해주세요.");
   }
   async function checked(query) {
     const result = await query;
@@ -71,7 +71,7 @@
     return target.href;
   }
   function date(value) {
-    return new Date(value).toLocaleDateString("ko-KR", { year: "numeric", month: "2-digit", day: "2-digit", timeZone: "Asia/Seoul" });
+    return new Date(value).toLocaleDateString(window.HtoGI18n.locale, { year: "numeric", month: "2-digit", day: "2-digit", timeZone: "Asia/Seoul" });
   }
   const ready = client ? client.auth.getSession().then(({ error }) => { if (error) throw error; }) : Promise.resolve();
   ready.catch(() => {});
@@ -83,9 +83,9 @@
   window.HtoGMembers = Object.freeze({ client, ready, el, checked, user, profile, isAdmin, errorText, callbackURL, date });
   const nav = document.querySelector(".header nav");
   if (nav && !nav.querySelector('[data-member-link]')) {
-    const link = el("a", "", "로그인 / 내 계정");
+    const link = el("a", "", window.HtoGI18n.t("로그인 / 내 계정"));
     link.href = "account.html";
-    link.lang = "ko";
+    link.lang = window.HtoGI18n.lang;
     link.setAttribute("data-member-link", "");
     nav.append(link);
   }
