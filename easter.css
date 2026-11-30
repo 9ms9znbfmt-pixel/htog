@@ -1,0 +1,62 @@
+.egg-dot {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline;
+  border: 0;
+  padding: 5px 7px 5px 0;
+  margin: -5px -7px -5px 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.egg-dot:focus-visible, .egg-close:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 5px;
+}
+.egg-dialog {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  border: 0;
+  padding: 0;
+  width: min(1080px, calc(100vw - 40px));
+  max-width: none;
+  max-height: calc(100vh - 40px);
+  max-height: calc(100svh - 40px);
+  overflow: auto;
+  background: #141616;
+  color: #eeeae2;
+}
+.egg-dialog::backdrop { background: rgb(8 10 10 / 95%); }
+.egg-inner { position: relative; padding: 55px clamp(20px, 4vw, 55px) 35px; text-align: center; }
+.egg-close {
+  position: absolute;
+  top: 5px;
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  color: #aaa99f;
+  font: 28px/1 Georgia, serif;
+  cursor: pointer;
+}
+.egg-image { display: block; width: auto; height: auto; max-width: 100%; max-height: 62vh; max-height: 62svh; margin: 0 auto; object-fit: contain; }
+.egg-title { margin: 24px 0 10px; font: 22px/1.4 Georgia, serif; }
+.egg-text { margin: 0; color: #aaa99f; font-size: 13px; line-height: 1.9; white-space: pre-line; }
+.egg-dialog [hidden] { display: none !important; }
+.egg-dialog[open] .egg-inner { animation: egg-appear 350ms ease both; }
+.egg-dialog[open][data-effect="shutter"] .egg-inner { animation: egg-shutter 600ms ease both; }
+@keyframes egg-appear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes egg-shutter { 0%, 7% { opacity: 0; } 100% { opacity: 1; } }
+@media (max-width: 720px) {
+  .egg-dialog { width: calc(100vw - 24px); max-height: calc(100svh - 24px); }
+  .egg-inner { padding: 55px 15px 30px; }
+  .egg-image { max-height: 58svh; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .egg-dialog[open] .egg-inner,
+  .egg-dialog[open][data-effect="shutter"] .egg-inner { animation: none; }
+}

@@ -67,3 +67,18 @@
   const copyright = [...footer.children].find((item) => item.tagName === "SPAN");
   footer.insertBefore(links, copyright || null);
 })();
+
+(() => {
+  "use strict";
+  if (document.getElementById("htog-easter-script")) return;
+  const root = new URL(".", document.currentScript.src);
+  const config = document.createElement("script");
+  config.src = new URL("easter-config.js?v=20261130-1", root).href;
+  config.onload = () => {
+    const script = document.createElement("script");
+    script.id = "htog-easter-script";
+    script.src = new URL("easter.js?v=20261130-1", root).href;
+    document.head.append(script);
+  };
+  document.head.append(config);
+})();
