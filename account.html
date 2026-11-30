@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>My account — HtoG</title>
+    <link rel="stylesheet" href="style.css?v=20261126-1" />
+    <link rel="stylesheet" href="members.css?v=20261130-1" />
+    <script src="members-config.js?v=20261130-1" defer></script>
+    <script src="supabase-client.js?v=20261130-1" defer></script>
+    <script src="members.js?v=20261130-1" defer></script>
+    <script src="account.js?v=20261130-1" defer></script>
+    <script src="viewer.js" defer></script>
+  </head>
+  <body>
+    <header class="header">
+      <a class="brand" href="index.html" aria-label="HtoG home"
+        >HtoG<span>Donghun You / Photography</span></a
+      >
+      <nav aria-label="Primary">
+        <a href="index.html">Selected</a><a href="projects.html">Projects</a
+        ><a href="notes.html">Notes</a><a href="about.html" aria-current="page">About</a>
+      </nav>
+    </header>
+    <main class="member-page">
+      <p class="member-eyebrow">A place for your questions</p>
+      <h1>Stay a little<br />longer.</h1>
+      <p class="member-muted">질문을 남기고, 돌아와 답변을 읽는 작은 공간.</p>
+      <p id="account-status" class="member-status" role="status" aria-live="polite"></p>
+      <section id="account-guest">
+        <div class="member-tabs" aria-label="계정 메뉴">
+          <button type="button" data-mode="login" aria-pressed="true">로그인</button>
+          <button type="button" data-mode="signup" aria-pressed="false">회원가입</button>
+          <button type="button" data-mode="reset" aria-pressed="false">비밀번호 찾기</button>
+        </div>
+        <form id="form-login" class="member-form">
+          <label for="login-email">이메일</label><input id="login-email" type="email" autocomplete="username" required />
+          <label for="login-password">비밀번호</label><input id="login-password" type="password" autocomplete="current-password" required />
+          <div class="member-actions"><button class="member-button" type="submit">로그인 ↗</button><button id="resend-confirmation" class="member-text-button" type="button">인증 메일 다시 받기</button></div>
+        </form>
+        <form id="form-signup" class="member-form" hidden>
+          <label for="signup-name">이름 또는 별명</label><input id="signup-name" autocomplete="nickname" maxlength="30" required />
+          <label for="signup-email">이메일</label><input id="signup-email" type="email" autocomplete="username" required />
+          <label for="signup-password">비밀번호 · 10자 이상</label><input id="signup-password" type="password" autocomplete="new-password" minlength="10" required />
+          <label for="signup-repeat">비밀번호 확인</label><input id="signup-repeat" type="password" autocomplete="new-password" minlength="10" required />
+          <label class="member-check"><input type="checkbox" required /><span><a href="member-privacy.html" target="_blank" rel="noopener">개인정보 안내</a>를 읽고 계정 운영에 필요한 수집·이용에 동의합니다.</span></label>
+          <p class="member-small">가입에 사용한 같은 브라우저에서 인증 메일의 링크를 열어주세요.<br />이메일은 공개되지 않으며, 공개 질문에는 별명이 표시돼요.</p>
+          <button class="member-button" type="submit">회원가입 ↗</button>
+        </form>
+        <form id="form-reset" class="member-form" hidden>
+          <label for="reset-email">가입한 이메일</label><input id="reset-email" type="email" autocomplete="email" required />
+          <p class="member-small">새 비밀번호를 설정할 수 있는 링크를 보내드려요. 요청한 같은 브라우저에서 링크를 열어주세요.</p>
+          <button class="member-button" type="submit">재설정 메일 받기 ↗</button>
+        </form>
+      </section>
+      <section id="account-member" hidden>
+        <p id="member-email" class="member-muted"></p>
+        <div class="member-actions"><a class="member-text-link" href="about-ko.html#qna">질문 남기기 ↗</a><a class="member-text-link" id="qna-admin-link" href="qna-admin.html" hidden>Q&A 관리 ↗</a><button class="member-text-button" id="account-logout" type="button">로그아웃</button></div>
+        <form id="form-profile" class="member-form">
+          <label for="profile-name">내 별명</label><input id="profile-name" autocomplete="nickname" maxlength="30" required />
+          <button type="submit" class="member-button">별명 저장</button>
+        </form>
+        <section class="member-account-block" aria-labelledby="my-questions-title">
+          <h2 id="my-questions-title">내가 남긴 질문</h2>
+          <p class="member-small">공개 확인 전 질문과 비밀 질문도 여기서 볼 수 있어요. 답변 알림 메일은 발송하지 않아요.</p>
+          <button id="my-questions-refresh" class="member-text-button" type="button">새로고침 ↻</button>
+          <p id="my-questions-status" class="member-status" role="status"></p>
+          <div id="my-questions"></div><button id="my-questions-more" class="member-text-button" type="button" hidden>이전 질문 더 보기 ↓</button>
+        </section>
+        <details class="member-account-block">
+          <summary>비밀번호 변경</summary>
+          <form id="form-password" class="member-form">
+            <label for="current-password">현재 비밀번호</label><input id="current-password" type="password" autocomplete="current-password" required />
+            <label for="new-password">새 비밀번호 · 10자 이상</label><input id="new-password" type="password" autocomplete="new-password" minlength="10" required />
+            <label for="repeat-password">새 비밀번호 확인</label><input id="repeat-password" type="password" autocomplete="new-password" minlength="10" required />
+            <button class="member-button" type="submit">비밀번호 변경</button>
+          </form>
+        </details>
+        <details id="delete-account-section" class="member-account-block">
+          <summary>회원 탈퇴</summary>
+          <p class="member-small">계정과 작성한 Q&A 및 답변이 삭제되고 복구할 수 없어요. 로그인 없이 별명으로 남긴 기존 사진 감상 댓글은 계정에 연결되어 있지 않아 자동 삭제되지 않아요.</p>
+          <form id="form-delete-account" class="member-form">
+            <label for="delete-password">본인 확인을 위한 현재 비밀번호</label><input id="delete-password" type="password" autocomplete="current-password" required />
+            <label class="member-check"><input type="checkbox" required /><span>계정과 Q&A가 영구 삭제되는 것을 확인했습니다.</span></label>
+            <button class="member-button member-danger" type="submit">계정과 Q&A 삭제</button>
+          </form>
+        </details>
+      </section>
+
+    </main>
+    <footer class="footer">
+      <a href="index.html" class="footer-mark">HtoG</a>
+      <p>what remains after looking</p>
+      <span>© 2026 Donghun You</span>
+    </footer>
+  </body>
+</html>
