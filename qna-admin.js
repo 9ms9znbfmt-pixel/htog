@@ -8,6 +8,7 @@
   const more = document.getElementById("qna-admin-more");
   const filter = document.getElementById("qna-admin-filter");
   let viewer = null;
+  let authRevision = 0;
   let generation = 0;
   let offset = 0;
   let loading = false;
@@ -66,21 +67,26 @@
     finally { if (expected === generation) { loading = false; more.disabled = filter.disabled = false; document.getElementById("qna-admin-refresh").disabled = false; } }
   }
   async function refresh() {
-    clear();
-    const expected = generation;
+    const revision = ++authRevision;
     try {
       await M.ready;
       const next = await M.user();
-      if (expected !== generation) return;
-      if (!next || !await M.isAdmin(next)) { status.textContent = window.HtoGI18n.t("관리자 계정으로 로그인해주세요."); return; }
-      if (expected !== generation) return;
+      if (revision !== authRevision) return;
+      if (!next) { clear(); status.textContent = window.HtoGI18n.t("관리자 계정으로 로그인해주세요."); return; }
+      if (viewer && viewer.id !== next.id) clear();
+      const allowed = await M.isAdmin(next);
+      if (revision !== authRevision) return;
+      if (!allowed) { clear(); status.textContent = window.HtoGI18n.t("관리자만 사용할 수 있어요."); return; }
+      if (viewer?.id === next.id) return;
+      clear();
       viewer = next; panel.hidden = false; await load();
     } catch (error) { status.textContent = M.errorText(error); }
   }
   filter.addEventListener("change", () => load());
   document.getElementById("qna-admin-refresh").addEventListener("click", () => load());
   more.addEventListener("click", () => load(false));
-  window.addEventListener("htog-auth-cleared", clear);
+  window.addEventListener("htog-auth-cleared", () => { authRevision++; clear(); });
+  window.addEventListener("pageshow", event => { if (event.persisted) refresh(); });
   window.addEventListener("htog-auth", event => { if (event.detail !== "TOKEN_REFRESHED") refresh(); });
   refresh();
 })();
