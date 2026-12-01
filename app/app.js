@@ -539,6 +539,7 @@
     const prefForm = node("form");
     for (const [key, text] of [
       ["reply_email", "내 질문·댓글 답장을 이메일로 받기"],
+      ["answers", "내 질문·댓글 답장을 푸시로 받기"],
       ["news", "새 사진·시리즈 소식을 푸시로 받기"],
       ...(admin
         ? [["moderation", "새 질문·댓글 확인 요청을 푸시로 받기"]]
@@ -554,9 +555,10 @@
     }
     formSubmit(prefForm, "알림 종류 저장", async (fd) => {
       await checked(
-        db.rpc("htog_set_notification_preferences", {
+        db.rpc("htog_set_notification_preferences_v2", {
           p_news: fd.has("news"),
           p_reply_email: fd.has("reply_email"),
+          p_answers: fd.has("answers"),
           p_moderation: admin && fd.has("moderation"),
         }),
       );

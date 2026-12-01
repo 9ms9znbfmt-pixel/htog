@@ -1,10 +1,10 @@
 "use strict";
-const CACHE = "htog-app-shell-login2";
+const CACHE = "htog-app-shell-sender2";
 const SHELL = [
   "/app/",
   "/app/index.html",
   "/app/app.css?v=20261201-safe1",
-  "/app/app.js?v=20261201-login2",
+  "/app/app.js?v=20261201-replypush1",
   "/app/config.js?v=1",
   "/app/auth-core.js?v=1",
   "/app/seed.js?v=1",
@@ -78,12 +78,37 @@ self.addEventListener("push", (event) => {
     photos: "새로운 사진이 등록됐어요.",
     series: "새로운 시리즈가 열렸어요.",
   };
+  const sender =
+    ["question", "comment"].includes(payload.kind) &&
+    typeof payload.sender === "string"
+      ? Array.from(
+          payload.sender
+            .replace(
+              /[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g,
+              " ",
+            )
+            .replace(/\s+/g, " ")
+            .trim(),
+        )
+          .slice(0, 30)
+          .join("")
+      : "";
+  const title = sender || "HtoG";
+  const body = sender
+    ? payload.kind === "question"
+      ? "새로운 질문을 남겼어요."
+      : "새로운 댓글을 남겼어요."
+    : messages[payload.kind];
   event.waitUntil(
-    self.registration.showNotification("HtoG", {
-      body: messages[payload.kind],
+    self.registration.showNotification(title, {
+      body,
       icon: "/app/icon-192.png",
       tag: String(payload.id || "htog").slice(0, 80),
-      data: { url: "/app/#notifications" },
+      data: {
+        url: ["answer", "reply"].includes(payload.kind)
+          ? "/app/#me"
+          : "/app/#notifications",
+      },
     }),
   );
 });
@@ -91,7 +116,11 @@ self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   event.waitUntil(
     (async () => {
-      const url = new URL("/app/#notifications", self.location.origin).href;
+      const path =
+        event.notification.data?.url === "/app/#me"
+          ? "/app/#me"
+          : "/app/#notifications";
+      const url = new URL(path, self.location.origin).href;
       const windows = await self.clients.matchAll({
         type: "window",
         includeUncontrolled: true,
