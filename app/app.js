@@ -14,6 +14,7 @@
   let registration;
   let authId;
   let readyData = false;
+  let identityError = null;
   const $ = (selector, parent = root) => parent.querySelector(selector);
   const node = M.el;
   const checked = M.checked;
@@ -34,7 +35,42 @@
       status.textContent = "";
     }, 7000);
   }
+  async function accountRead(label, request) {
+    try {
+      return await request;
+    } catch (cause) {
+      // Display only a short error code; never expose server messages or tokens.
+      const error = new Error("Account data unavailable");
+      error.htogStage = label;
+      const code = String(cause?.code || cause?.status || "UNKNOWN");
+      error.htogCode = /^[A-Za-z0-9_-]{1,48}$/.test(code) ? code : "UNKNOWN";
+      throw error;
+    }
+  }
+  function accountErrorText(error) {
+    return `로그인 상태는 유지되고 있어요. ${error.htogStage} 정보를 불러오지 못했어요. (코드: ${error.htogCode})`;
+  }
+  async function signIn(email, password) {
+    try {
+      return await checked(db.auth.signInWithPassword({ email, password }));
+    } catch (cause) {
+      const error = new Error(M.errorText(cause));
+      const code = String(cause?.code || cause?.status || "UNKNOWN");
+      error.htogLoginCode = /^[A-Za-z0-9_-]{1,48}$/.test(code)
+        ? code
+        : "UNKNOWN";
+      throw error;
+    }
+  }
   function fail(error) {
+    if (error?.htogLoginCode) {
+      tell(`${error.message} (로그인 코드: ${error.htogLoginCode})`);
+      return;
+    }
+    if (error?.htogStage) {
+      tell(accountErrorText(error));
+      return;
+    }
     if (/HTOG_DEVICE_LIMIT/.test(error.message || "")) {
       tell("알림 기기는 계정당 20개까지 등록할 수 있어요.");
       return;
@@ -421,12 +457,7 @@
       const password = field(form, "비밀번호", "password", "password");
       password.autocomplete = "current-password";
       formSubmit(form, "로그인", async (fd) => {
-        await checked(
-          db.auth.signInWithPassword({
-            email: fd.get("email"),
-            password: fd.get("password"),
-          }),
-        );
+        await signIn(String(fd.get("email") || "").trim(), fd.get("password"));
         await refreshIdentity();
         await render();
       });
@@ -445,32 +476,7 @@
       return;
     }
     const me = user;
-    const profile = await M.profile(me);
-    const prefs = (await checked(
-      db
-        .from("htog_app_preferences")
-        .select("*")
-        .eq("user_id", me.id)
-        .maybeSingle(),
-    )) || { news: false, reply_email: false, moderation: true };
-    const questions = await checked(
-      db
-        .from("htog_questions")
-        .select("*")
-        .eq("author_id", me.id)
-        .order("created_at", { ascending: false })
-        .limit(100),
-    );
-    const comments = await checked(
-      db
-        .from("htog_comments")
-        .select("id,body,reply,series,approved")
-        .eq("user_id", me.id)
-        .order("created_at", { ascending: false })
-        .limit(100),
-    );
-    if (version !== routeVersion) return;
-    root.append(node("p", "muted", profile.display_name + " · " + me.email));
+    root.append(node("p", "muted", me.email || ""));
     const actions = node("div", "actions");
     actions.append(
       link("계정 관리", "/account.html"),
@@ -484,6 +490,50 @@
       }),
     );
     root.append(actions);
+    if (identityError) {
+      root.append(
+        node("p", "muted", accountErrorText(identityError)),
+        action("권한 다시 확인", async () => {
+          await refreshIdentity();
+          await render();
+        }),
+      );
+    }
+    const profile = await accountRead("프로필", M.profile(me));
+    const prefs = (await accountRead(
+      "알림 설정",
+      checked(
+        db
+          .from("htog_app_preferences")
+          .select("*")
+          .eq("user_id", me.id)
+          .maybeSingle(),
+      ),
+    )) || { news: false, reply_email: false, moderation: true };
+    const questions = await accountRead(
+      "내 질문",
+      checked(
+        db
+          .from("htog_questions")
+          .select("*")
+          .eq("author_id", me.id)
+          .order("created_at", { ascending: false })
+          .limit(100),
+      ),
+    );
+    const comments = await accountRead(
+      "내 댓글",
+      checked(
+        db
+          .from("htog_comments")
+          .select("id,body,reply,series,approved")
+          .eq("user_id", me.id)
+          .order("created_at", { ascending: false })
+          .limit(100),
+      ),
+    );
+    if (version !== routeVersion) return;
+    root.append(node("p", "muted", profile.display_name + " · " + me.email));
     const settings = node("section", "panel");
     settings.append(node("h2", "", "알림 설정"));
     const prefForm = node("form");
@@ -774,8 +824,14 @@
   async function refreshIdentity() {
     await M.ready;
     user = await M.user();
-    admin = await M.isAdmin(user);
     authId = user?.id || null;
+    admin = false;
+    identityError = null;
+    try {
+      admin = await accountRead("관리자 권한", M.isAdmin(user));
+    } catch (error) {
+      identityError = error;
+    }
   }
   async function render() {
     const version = ++routeVersion;
@@ -806,7 +862,11 @@
     } catch (error) {
       if (version !== routeVersion) return;
       root.append(
-        node("p", "muted", M.errorText(error)),
+        node(
+          "p",
+          "muted",
+          error?.htogStage ? accountErrorText(error) : M.errorText(error),
+        ),
         action("다시 불러오기", render),
       );
     }
