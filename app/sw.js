@@ -1,9 +1,9 @@
 "use strict";
-const CACHE = "htog-app-shell-notify1";
+const CACHE = "htog-app-shell-safe1";
 const SHELL = [
   "/app/",
   "/app/index.html",
-  "/app/app.css?v=1",
+  "/app/app.css?v=20261201-safe1",
   "/app/app.js?v=20261201-notify1",
   "/app/config.js?v=1",
   "/app/auth-core.js?v=1",
