@@ -1,0 +1,45 @@
+-- 현재 사이트의 사진 주소만 등록합니다. 원본 사진을 재업로드하지 않습니다.
+begin;
+insert into public.htog_app_series(id,title,description_ko,description_en,position,published) values('classic-cars','Classic Car Show','오래된 차의 선과 색, 그 표면에 머무는 빛을 바라봅니다.
+시간이 지나도 눈길을 붙잡는 장면들을 모았습니다.','',0,true) on conflict(id) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('classic-cars','/media/CCS/CCS-1.JPG','Classic Car Show / 01','',0,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('classic-cars','/media/CCS/CCS-2.JPG','Classic Car Show / 02','',1,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('classic-cars','/media/CCS/CCS-3.JPG','Classic Car Show / 03','',2,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('classic-cars','/media/CCS/CCS-4.JPG','Classic Car Show / 04','',3,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('classic-cars','/media/CCS/CCS-5.JPG','Classic Car Show / 05','',4,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('classic-cars','/media/CCS/CCS-6.JPG','Classic Car Show / 06','',5,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('classic-cars','/media/CCS/CCS-7.JPG','Classic Car Show / 07','',6,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('classic-cars','/media/CCS/CCS-8.JPG','Classic Car Show / 08','',7,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('classic-cars','/media/CCS/CCS-9.JPG','Classic Car Show / 09','',8,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('classic-cars','/media/CCS/CCS-10.JPG','Classic Car Show / 10','',9,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('classic-cars','/media/CCS/CCS-11.JPG','Classic Car Show / 11','',10,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('classic-cars','/media/CCS/CCS-12.JPG','Classic Car Show / 12','',11,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('classic-cars','/media/CCS/CCS-13.JPG','Classic Car Show / 13','',12,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('classic-cars','/media/CCS/CCS-14.JPG','Classic Car Show / 14','',13,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('classic-cars','/media/CCS/CCS-15.JPG','Classic Car Show / 15','',14,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_series(id,title,description_ko,description_en,position,published) values('japan','Japan, In Passing','낯선 거리를 걸으며 빛과 사람 사이에 잠시 머물렀습니다.
+스쳐 간 장면들 가운데 오래 남은 순간들을 모았습니다.','',1,true) on conflict(id) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('japan','/media/ZIP/ZIP-1.JPG','Japan / 01','',0,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('japan','/media/ZIP/ZIP-2.JPG','Japan / 02','',1,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('japan','/media/ZIP/ZIP-3.JPG','Japan / 03','',2,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('japan','/media/ZIP/ZIP-4.JPG','Japan / 04','',3,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('japan','/media/ZIP/ZIP-5.JPG','Japan / 05','',4,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('japan','/media/ZIP/ZIP-6.JPG','Japan / 06','',5,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('japan','/media/ZIP/ZIP-7.JPG','Japan / 07','',6,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('japan','/media/ZIP/ZIP-8.JPG','Japan / 08','',7,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('japan','/media/ZIP/ZIP-9.JPG','Japan / 09','',8,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('japan','/media/ZIP/ZIP-10.JPG','Japan / 10','',9,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('japan','/media/ZIP/ZIP-11.JPG','Japan / 11','',10,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('japan','/media/ZIP/ZIP-12.JPG','Japan / 12','',11,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('japan','/media/ZIP/ZIP-13.JPG','Japan / 13','',12,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('japan','/media/ZIP/ZIP-14.JPG','Japan / 14','',13,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('japan','/media/ZIP/ZIP-15.JPG','Japan / 15','',14,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('japan','/media/ZIP/ZIP-16.JPG','Japan / 16','',15,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('japan','/media/ZIP/ZIP-17.JPG','Japan / 17','',16,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('japan','/media/ZIP/ZIP-18.JPG','Japan / 18','',17,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('japan','/media/ZIP/ZIP-19.JPG','Japan / 19','',18,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('japan','/media/ZIP/ZIP-20.JPG','Japan / 20','',19,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('japan','/media/ZIP/ZIP-21.JPG','Japan / 21','',20,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('japan','/media/ZIP/ZIP-22.JPG','Japan / 22','',21,true) on conflict(series_id,src) do nothing;
+insert into public.htog_app_photos(series_id,src,title,alt,position,published) values('japan','/media/ZIP/ZIP-23.JPG','Japan / 23','',22,true) on conflict(series_id,src) do nothing;
+commit;

@@ -1,0 +1,2 @@
+[functions.htog-push]
+verify_jwt = false

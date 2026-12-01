@@ -317,7 +317,7 @@
           ? e.kind === "question"
             ? "/qna-admin.html"
             : "/comments-admin.html"
-          : e.kind === "answer"
+          : ["answer", "reply"].includes(e.kind)
             ? "#me"
             : "#series/" + (e.series_id || e.entity_id);
       const a = link(eventText[e.kind] || "새로운 소식", target);
@@ -452,7 +452,7 @@
         .select("*")
         .eq("user_id", me.id)
         .maybeSingle(),
-    )) || { news: true, answers: true, moderation: true };
+    )) || { news: false, reply_email: false, moderation: true };
     const questions = await checked(
       db
         .from("htog_questions")
@@ -488,9 +488,11 @@
     settings.append(node("h2", "", "알림 설정"));
     const prefForm = node("form");
     for (const [key, text] of [
-      ["news", "새 사진과 시리즈"],
-      ["answers", "내 질문과 이야기에 온 답장"],
-      ...(admin ? [["moderation", "새 질문과 댓글 확인 요청"]] : []),
+      ["reply_email", "내 질문·댓글 답장을 이메일로 받기"],
+      ["news", "새 사진·시리즈 소식을 푸시로 받기"],
+      ...(admin
+        ? [["moderation", "새 질문·댓글 확인 요청을 푸시로 받기"]]
+        : []),
     ]) {
       const label = node("label");
       const input = node("input");
@@ -502,17 +504,27 @@
     }
     formSubmit(prefForm, "알림 종류 저장", async (fd) => {
       await checked(
-        db.from("htog_app_preferences").upsert({
-          user_id: me.id,
-          news: fd.has("news"),
-          answers: fd.has("answers"),
-          moderation: admin && fd.has("moderation"),
+        db.rpc("htog_set_notification_preferences", {
+          p_news: fd.has("news"),
+          p_reply_email: fd.has("reply_email"),
+          p_moderation: admin && fd.has("moderation"),
         }),
       );
-      tell("알림 설정을 저장했어요. 앱의 알림함 기록은 그대로 남아요.");
+      tell("알림 설정을 저장했어요.");
     });
     settings.append(
+      node(
+        "p",
+        "muted",
+        "이메일은 가입한 주소로 답장 도착 안내만 보내요. 글 내용은 메일에 담지 않아요. 앱을 설치하지 않아도 받을 수 있어요.",
+      ),
+      link("알림 개인정보 안내", "/app/notification-privacy.html"),
       prefForm,
+      node(
+        "p",
+        "muted",
+        "푸시는 이 기기에서 별도로 허용해주세요. 아이폰은 홈 화면에 추가한 앱에서 켤 수 있어요.",
+      ),
       action("이 기기 알림 켜기", enablePush),
       action("이 기기 알림 끄기", async () => {
         await detachPush();
@@ -538,7 +550,11 @@
     );
     form.append(
       privateLabel,
-      node("p", "muted", "비밀글을 해제하면 확인 후 공개될 수 있어요."),
+      node(
+        "p",
+        "muted",
+        "비밀글을 해제하면 확인 후 공개될 수 있어요. 답장 이메일은 위의 알림 설정에서 켤 수 있어요.",
+      ),
     );
     formSubmit(form, "이야기 보내기", async (fd) => {
       await checked(
@@ -548,7 +564,7 @@
           p_private: fd.has("private"),
         }),
       );
-      tell("이야기를 받았어요. 답장이 오면 알려드릴게요.");
+      tell("이야기를 받았어요. 답장은 내 공간에서 확인할 수 있어요.");
       await render();
     });
     ask.append(form);
